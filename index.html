@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -291,7 +290,7 @@
           <li>Convert to CNG and pay small small</li>
           <li>Drive to own (Petrol, CNG &amp; Electric vehicles)</li>
         </ul>
-        <p class="gnote">Ecoswitch is strictly for people who finance, or want to finance, a vehicle. Each funder deals with defaults under the terms you agree with them independently. Our team approves each membership before benefits start. Read the Membership Terms before you pay.</p>
+        <p class="gnote">Ecoswitch is strictly for people who financed, or want to finance, a vehicle. Each funder deals with defaults under the terms you agree with them independently. Our team approves each membership before benefits start. Read the Membership Terms before you pay.</p>
         <a class="btn-ghost" id="ecoLink" href="ecoswitch.html">Join Ecoswitch</a>
         <p class="pnote" style="margin-top:12px;text-align:center;">Already paid? <a href="join.html" style="text-decoration:underline;">Complete your membership</a> &middot; <a href="dashboard.html" style="text-decoration:underline;">Member dashboard</a></p>
       </div>
@@ -310,7 +309,7 @@
       <button class="btn-primary" onclick="findNearest()">Use my location</button>
       <span class="or">or</span>
       <select id="cityPicker" class="field" onchange="findByCity(this.value)">
-        <option value="">Choose a city</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option>
+        <option value="">Choose a state</option><option>Abia State</option><option>Adamawa State</option><option>Akwa Ibom State</option><option>Anambra State</option><option>Bauchi State</option><option>Bayelsa State</option><option>Benue State</option><option>Borno State</option><option>Cross River State</option><option>Delta State</option><option>Ebonyi State</option><option>Edo State</option><option>Ekiti State</option><option>Enugu State</option><option>Federal Capital Territory (Abuja)</option><option>Gombe State</option><option>Imo State</option><option>Jigawa State</option><option>Kaduna State</option><option>Kano State</option><option>Katsina State</option><option>Kebbi State</option><option>Kogi State</option><option>Kwara State</option><option>Lagos State</option><option>Nasarawa State</option><option>Niger State</option><option>Ogun State</option><option>Ondo State</option><option>Osun State</option><option>Oyo State</option><option>Plateau State</option><option>Rivers State</option><option>Sokoto State</option><option>Taraba State</option><option>Yobe State</option><option>Zamfara State</option>
       </select>
     </div>
     <p class="msg-err" id="geoError" hidden></p>
@@ -346,7 +345,7 @@
   </div>
   <div class="wrap foot-contact">
     <div style="font-style:italic;margin-bottom:6px;">Repair Now. Pay Small Small.</div>
-    <div><b>WhatsApp only (no calls):</b> <a href="https://wa.me/2349091326151" target="_blank" rel="noopener" style="text-decoration:underline;">+234 909 132 6151</a></div>
+    <div><b>WhatsApp:</b> <a href="https://wa.me/2349091326151" target="_blank" rel="noopener" style="text-decoration:underline;">+234 909 132 6151</a></div>
   </div>
 </footer>
 
@@ -528,7 +527,7 @@
         <label>Phone<input id="wPhone" type="tel"></label>
         <label>Email<input id="wEmail" type="email"></label>
       </div>
-      <label>City<select id="wCity" class="field"><option value="">Select city</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option><option>Other</option></select></label>
+      <label>State<select id="wCity" class="field"><option value="">Select state</option><option>Abia State</option><option>Adamawa State</option><option>Akwa Ibom State</option><option>Anambra State</option><option>Bauchi State</option><option>Bayelsa State</option><option>Benue State</option><option>Borno State</option><option>Cross River State</option><option>Delta State</option><option>Ebonyi State</option><option>Edo State</option><option>Ekiti State</option><option>Enugu State</option><option>Federal Capital Territory (Abuja)</option><option>Gombe State</option><option>Imo State</option><option>Jigawa State</option><option>Kaduna State</option><option>Kano State</option><option>Katsina State</option><option>Kebbi State</option><option>Kogi State</option><option>Kwara State</option><option>Lagos State</option><option>Nasarawa State</option><option>Niger State</option><option>Ogun State</option><option>Ondo State</option><option>Osun State</option><option>Oyo State</option><option>Plateau State</option><option>Rivers State</option><option>Sokoto State</option><option>Taraba State</option><option>Yobe State</option><option>Zamfara State</option></select></label>
       <label>Street address<input id="wAddress" type="text"></label>
       <p class="sub" style="margin:0 0 8px;">What do you specialize in?</p>
       <div class="specs" id="specs">
@@ -857,10 +856,10 @@
       .catch(function(){ show('geoError', 'Could not load workshops. Please try again.'); });
   }
   function findNearest(){
-    if(!navigator.geolocation) return show('geoError', "Location isn't available on this browser. Pick a city instead.");
+    if(!navigator.geolocation) return show('geoError', "Location isn't available on this browser. Pick a state instead.");
     navigator.geolocation.getCurrentPosition(function(pos){
       fetchWorkshops('/workshops/nearest?lat=' + pos.coords.latitude + '&lng=' + pos.coords.longitude, true);
-    }, function(){ show('geoError', "Couldn't get your location. Pick a city instead."); });
+    }, function(){ show('geoError', "Couldn't get your location. Pick a state instead."); });
   }
   function findByCity(city){ if(city) fetchWorkshops('/workshops?city=' + encodeURIComponent(city), false); }
 
@@ -880,7 +879,7 @@
       phone: document.getElementById('wPhone').value.trim(), email: document.getElementById('wEmail').value.trim(),
       city: document.getElementById('wCity').value, address: document.getElementById('wAddress').value.trim(), specialties: specs
     };
-    if(!payload.name || !payload.phone || !payload.email || !payload.city || !payload.address) return show('wsErr', 'Please fill in workshop name, phone, email, city and address.');
+    if(!payload.name || !payload.phone || !payload.email || !payload.city || !payload.address) return show('wsErr', 'Please fill in workshop name, phone, email, state and address.');
     var ticked = [].filter.call(document.querySelectorAll('.wack'), function(c){ return c.checked; }).map(function(c){ return c.dataset.n; });
     if(ticked.length < 4) return show('wsErr', 'Please tick all four boxes to accept the Workshop Terms.');
     payload.accepted = 'true'; payload.acks = ticked.join(','); payload.termsVersion = WORKSHOP_TERMS_VERSION;
