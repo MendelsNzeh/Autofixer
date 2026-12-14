@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Complete your Ecoswitch membership</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0F2E22; --card:#163D2E; --ink:#EAF6F0; --dim:#9FC9B8; --line:rgba(234,246,240,0.16); --accent:#5EEAA6; --warn:#F2A93B; --err:#FF8F85; --code:#0B1F17;
@@ -47,6 +51,7 @@
   <h1>Complete your membership</h1>
   <p class="sub">Three short steps after you pay: sign up, join or create a group, and you're set.</p>
   <div class="steps" id="steps"><span id="s1" class="on">1. Sign up</span><span id="s2">2. Group</span><span id="s3">3. Done</span></div>
+  <div class="warn" id="cardWarn" hidden>We could not save a card that can be charged automatically from your payment, so daily down payments cannot start yet. This usually happens when the payment was made by bank transfer or USSD instead of a card. Please contact <a href="mailto:support@autofixer.fund" style="color:var(--accent);">support@autofixer.fund</a>.</div>
 
   <!-- RESUME -->
   <div class="card" id="resumeCard">
@@ -78,8 +83,9 @@
 <h4>1. About these terms</h4>
 <p><b>1.1</b> These terms apply to the Ecoswitch plan ("Membership"), an annual membership offered by Autofixer, which includes any of its subsidiaries now or in the future ("we", "us"). Membership is separate from the free Autofixer repair-financing service.</p>
 <p><b>1.2</b> Autofixer repair financing is governed by the Autofixer Customer Policy and by the loan agreement you sign with the lending partner. These terms do not change them. All loan terms, including repayment, security, default and recovery, are set only by the lending partner and are its responsibility. We do not give loans, collect repayments or recover vehicles.</p>
-<p><b>1.3</b> Repair loans offered through Membership are provided by our licensed partners, not by us, unless we say otherwise in writing. We are not a lender, bank or deposit-taker.</p>
-<p><b>1.4</b> By paying the Membership fee you confirm that you are at least 18, that you have read these terms and our <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Notice</a>, and that the details you gave us are true. Please read section 14 (Groups) carefully before you pay: it makes you responsible, together with other members, for defaults.</p>
+<p><b>1.3</b> Repair loans and vehicle arrangements offered through Membership are provided by our licensed partners, not by us, unless we say otherwise in writing. We are not a lender, bank or deposit-taker, but we do hold the scheduled down payments you pay toward drive-to-own, as clause 7 explains.</p>
+<p><b>1.4</b> By paying the Membership fee you confirm that you are at least 18, that you have read these terms and our <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Notice</a>, and that the details you gave us are true. Please read section 14 (Groups) before you pay.</p>
+<p><b>1.5</b> <i>Who Membership is for.</i> The Ecoswitch plan is strictly for people who have financed a vehicle, or who want to finance one, through one of our lending or funding partners. It is not for people who only pay in cash. The funder decides whether to approve you and on what terms.</p>
 <h4>2. The fee and the Membership period</h4>
 <p><b>2.1</b> The Membership fee is ₦10,000 per year, charged automatically each year until you cancel (clause 5).</p>
 <p><b>2.2</b> You pay by bank card through Paystack, our payment processor. Paystack keeps a secure token of your card so that it can charge it each year, as clause 5 explains. We do not see or store your full card details.</p>
@@ -90,31 +96,41 @@
 <p><b>3.1</b> While your Membership is active, linked to a group and approved by us, you may receive the following, subject to the rest of these terms and to the terms of the partner that provides each item:</p>
 <ul>
 <li>a <b>Membership ID</b>;</li>
-<li><b>better repair loans</b> through our lending partners, on the terms each lender sets in your Loan Agreement (clause 7);</li>
-<li><b>CNG conversion</b>, so that you can convert your vehicle to CNG and pay small small (clause 8).</li>
+<li>a <b>group drive-to-own down payment</b> (clause 7);</li>
+<li><b>better repair loans</b> through our lending partners, on the terms each lender sets in your Loan Agreement;</li>
+<li><b>CNG conversion</b>, so that you can convert your vehicle to CNG and pay small small (clause 8);</li>
+<li><b>drive-to-own</b> of petrol, CNG and electric vehicles (clause 8).</li>
 </ul>
 <p><b>3.2</b> We may add benefits during your Membership. We will not remove a benefit during your current 12 months unless the law, or our partner, makes us. We may add, replace or stop working with partners at any time. Partners are not named in these terms. Each partner is identified in the separate agreement you sign with it. If we stop working with a partner, we will use reasonable efforts to offer a comparable benefit through another partner.</p>
 <h4>4. What Membership does not guarantee</h4>
-<p><b>4.1</b> Membership does not guarantee that any repair loan will be approved or provided to you. Our lending partners decide each case using their own rules.</p>
+<p><b>4.1</b> Membership does not guarantee that any repair loan or vehicle will be approved or provided to you. Our lending partners decide each case using their own rules.</p>
 <p><b>4.2</b> Interest rates, fees and repayment terms are set by the lending partner and stated in the loan agreement you sign with them. We do not set them.</p>
-<p><b>4.3</b> Membership does not guarantee any loan on your behalf and does not make us responsible for anything you owe. Your group's responsibility for members' defaults is explained in section 14.</p>
+<p><b>4.3</b> Membership does not guarantee any loan on your behalf and does not make us responsible for anything you owe. Defaults on any loan are dealt with by the funder under your agreement with it, as clause 14.4 explains.</p>
 <h4>5. Renewal</h4>
 <p><b>5.1</b> Membership renews automatically every 12 months. On the anniversary of your payment, Paystack charges your card ₦10,000 for the next year, unless you have cancelled before that date.</p>
 <p><b>5.2</b> We will tell you at least one month before each renewal, by SMS and email, and by WhatsApp where you have given us your number. The notice will give the renewal date and the amount, and will tell you how to cancel.</p>
-<p><b>5.3</b> If Membership ends, the member benefits stop. Any loan agreement you already have with a partner continues under its own terms.</p>
+<p><b>5.3</b> If Membership ends, the member benefits stop. Any loan or vehicle agreement you already have with a partner continues under its own terms.</p>
 <p><b>5.4</b> If a renewal payment fails, for example because your card has expired, we will tell you and give you 14 days to update your card or pay another way. If it is still unpaid after that, Membership ends. If you renew within 30 days after it ends, the new year starts from the date of the new payment.</p>
 <h4>6. Cancellation and refunds</h4>
-<p><b>6.1</b> You can cancel at any time, for any reason, by contacting us at support@autofixer.fund. We will cancel it within 3 working days and confirm in writing. You will not be charged for a renewal if you cancelled before the renewal date. Your Membership and its benefits continue to the end of the year you have paid for. Cancelling does not end your group responsibility for loans that already exist (clause 14.9). Refunds are covered in clause 6.2.</p>
-<p><b>6.2</b> You may have a full refund if you ask within 7 days of paying and have not used a member benefit (for example, a loan approval or joining a group).</p>
+<p><b>6.1</b> You can cancel at any time, for any reason, by contacting us at support@autofixer.fund. We will cancel it within 3 working days and confirm in writing. You will not be charged for a renewal if you cancelled before the renewal date. Your Membership and its benefits continue to the end of the year you have paid for. Cancelling does not change any loan you already have with a funder (clause 14.8). Refunds are covered in clause 6.2.</p>
+<p><b>6.2</b> You may have a full refund if you ask within 7 days of paying and have not used a member benefit (for example, a loan approval, joining a group or making a scheduled down payment).</p>
 <p><b>6.3</b> If we cancel Membership because you broke these terms or acted dishonestly, we will not refund the fee, except where the law requires.</p>
 <p><b>6.4</b> Refunds go back to the payment method you used, usually within 10 working days.</p>
-<h4>7. Repair loans</h4>
-<p><b>7.1</b> Repair loans offered through Membership are provided by our licensed lending partners, not by us, under the Loan Agreement you sign with the lender. A repair loan can only be used to pay for the repair on your approved invoice. It is not paid to you in cash.</p>
-<p><b>7.2</b> Membership gives you access to apply for better repair loans. It does not guarantee approval, an amount or an interest rate. Each lender decides using its own rules, and the Customer Policy applies to every repair financing request.</p>
-<p><b>7.3</b> Your group's responsibility for repair loans is explained in section 14.</p>
-<h4>8. CNG conversion</h4>
-<p><b>8.1</b> Converting your vehicle to compressed natural gas (CNG) and paying for it in small instalments is provided by one of our partners, and its approved installers, under a separate agreement. If our lending partner finances the conversion, the Customer Policy applies to that financing.</p>
-<p><b>8.2</b> Membership gives you access to apply for CNG conversion. It does not guarantee approval. The conversion is carried out by independent installers, not by us. Only installers certified by the relevant regulator carry out conversions. Each conversion includes a safety check and a written installer warranty, which you will see before you pay.</p>
+<h4>7. Group drive-to-own down payment</h4>
+<p><b>7.1</b> To use drive-to-own you pay scheduled down payments as part payment for your vehicle, on the schedule in your drive-to-own agreement. Autofixer holds them in a separate, designated account at a licensed Nigerian bank, kept apart from Autofixer’s own money and used for nothing else, until they are credited toward the vehicle or refunded as that agreement and these terms say.</p>
+<p><b>7.2</b> Scheduled down payments are used only to credit your vehicle, to refund you, or to pay a lender under a pledge (section 7 of the Customer Policy). If you miss a scheduled payment, we will tell you and give you 14 days to catch up before the consequences in your drive-to-own agreement apply. If you leave Membership, we will refund your unpledged scheduled down payments within 10 working days, unless your drive-to-own agreement says otherwise.</p>
+<p><b>7.3</b> Membership alone does not put money into the group drive-to-own down payment. You may voluntarily pledge part or all of the scheduled down payments you have already paid as cash collateral for a repair loan, as section 7 of the Customer Policy explains. The pledged part is not 100% refundable until that repair loan is fully repaid. The rest stays 100% refundable.</p>
+<p><b>7.4</b> <i>The down payment plan.</i> The creator of your group may set a daily down payment amount, a total target and a start date for the group. A plan applies to you only if you accept it yourself on your dashboard, after your Membership has been approved. Nobody else can accept for you. If the creator sets a new plan, the old plan stops and you must accept the new plan before any payment is taken under it.</p>
+<p><b>7.5</b> <i>Automatic daily payments.</i> When you accept a plan, you authorise us to charge your saved card through Paystack once a day, starting on the plan's start date or the day after you accept, whichever is later, until you have paid the target amount. The last payment may be smaller. We use your card only for these payments and your Membership fee. Your dashboard shows every payment.</p>
+<p><b>7.6</b> <i>Failed payments.</i> If a payment fails, we tell you and try again the next day. Days that are missed are not added on, so your plan simply runs for longer. After 3 failed payments in a row we pause your payments until you resume them on your dashboard.</p>
+<p><b>7.7</b> <i>Stopping.</i> You can stop your automatic payments at any time on your dashboard. Stopping ends future payments. Money you have already paid is dealt with as clause 7.1 and your drive-to-own agreement say.</p>
+<p><b>7.8</b> <i>What the group can see.</i> The creator of your group can see whether you have accepted the plan, and whether your payments are active, paused, stopped or complete. The creator cannot see your card or how much you have paid.</p>
+<h4>8. CNG conversion and drive-to-own</h4>
+<p><b>8.1</b> Drive-to-own is provided by one of our partners under a separate agreement. You make part payment for the vehicle through scheduled down payments (clause 7).</p>
+<p><b>8.2</b> Membership gives you access to apply. It does not guarantee a vehicle, and the partner may refuse an application or set conditions, including scheduled down payments, insurance and any security over the vehicle that the partner requires.</p>
+<p><b>8.3</b> The locations and vehicles available for drive-to-own are listed on our website and in the partner’s agreement, and may change.</p>
+<p><b>8.4</b> <i>CNG conversion.</i> Converting your vehicle to compressed natural gas (CNG) and paying for it in small instalments is provided by one of our partners, and its approved installers, under a separate agreement. If our lending partner finances the conversion, the Customer Policy applies to that financing.</p>
+<p><b>8.5</b> Membership gives you access to apply for CNG conversion. It does not guarantee approval. The conversion is carried out by independent installers, not by us. Only installers certified by the relevant regulator carry out conversions. Each conversion includes a safety check and a written installer warranty, which you will see before you pay.</p>
 <h4>9. Your Membership ID and your account</h4>
 <p><b>9.1</b> Your Membership ID is personal to you. You must not share it, sell it or let someone else use it.</p>
 <p><b>9.2</b> Tell us at once if it is lost or someone else may be using it. We may replace it.</p>
@@ -138,30 +154,30 @@
 <p><b>13.4</b> You may not transfer your Membership. We may transfer ours to a successor business, and we will tell you if we do.</p>
 <p><b>13.5</b> We keep a record of when you accepted these terms and paid.</p>
 <h4>14. Groups</h4>
-<p><b>14.1</b> <i>Why groups.</i> Membership is for people who join a group of members. The members of a group are responsible together for defaults by members of that group, as this section and the lender's group agreement explain. Groups exist to lower the risk of default, and that is why members receive the benefits in clause 3.</p>
-<p><b>14.2</b> <i>Sign-up and Group ID.</i> After you pay, you must sign up on our website and link your Membership ID to a Group ID. Any member can create a group, which gives them a Group ID. Anyone else joins an existing group as clause 14.13 explains. Your benefits start only when your Membership ID is linked to a Group ID, your group has at least 5 members, and we have approved your Membership (clause 14.16). You should link a group within 30 days of paying. Your 12 months run from the date of payment whether or not you have linked a group. If you have not linked a group within 60 days of paying, you may cancel and receive a full refund.</p>
-<p><b>14.3</b> <i>Choose carefully.</i> Only join a group with people you know and trust. We do not check whether other members can repay. A group needs at least 5 members before benefits start. There is no maximum size. You can belong to only one group at a time.</p>
-<p><b>14.4</b> <i>Group responsibility.</i> If a member of your group defaults on a loan made through our lending partner, whether and how the other members of the group are responsible is set only by the lender's group agreement. You will be shown it before you sign it.</p>
-<p><b>14.5</b> <i>Who you owe.</i> Group responsibility is owed to the lender named in the loan, and is set out in the group agreement that the lender asks you to sign before your first loan is approved. This section alone does not create a debt to the lender or to other members. The group agreement does.</p>
-<p><b>14.6</b> <i>Order of recovery.</i> The order in which the lender looks to the borrower's own security and to the group is set only by the lender's group agreement.</p>
-<p><b>14.7</b> <i>Early warning.</i> If a member misses a payment, the lender may tell the other members of the group the member's name and the amount overdue, as the lender's group agreement says.</p>
-<p><b>14.8</b> <i>Contribution between members.</i> If you pay more than your share of another member's default, you may recover that amount from that member. We will help by sharing the information the law allows.</p>
-<p><b>14.9</b> <i>Leaving or changing groups.</i> You may not leave your group, or move to another, while you or any member of your group has a loan that is not fully repaid, unless we agree in writing. Cancelling Membership does not end your group responsibility for loans that already exist.</p>
-<p><b>14.10</b> <i>Removal.</i> We may remove a member from a group, after 14 days’ written notice (or immediately if we suspect fraud), if they misuse the group, give false information, or default repeatedly. Removing someone does not release them from loans they already have.</p>
-<p><b>14.11</b> <i>Information about members.</i> To run groups, we share with the other members of your group your name and Membership ID and the group's status. Information about missed or defaulted payments is shared by the lender, as clause 14.7 says. Our <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Notice</a> explains this.</p>
+<p><b>14.1</b> <i>What a group is.</i> A group is how members set up a shared drive-to-own down payment plan. The member who creates the group sets the plan, and each member chooses for themselves whether to accept it. Being in a group does not make you responsible for another member's loan, and no other member is responsible for yours.</p>
+<p><b>14.2</b> <i>Sign-up and Group ID.</i> After you pay, you must sign up on our website and link your Membership ID to a Group ID. Any member can create a group, which gives them a Group ID, and a group can have just one member. Anyone else joins an existing group as clause 14.13 explains. Your benefits start only when your Membership ID is linked to a Group ID and we have approved your Membership (clause 14.16). You should link a group within 30 days of paying. Your 12 months run from the date of payment whether or not you have linked a group. If you have not linked a group within 60 days of paying, you may cancel and receive a full refund.</p>
+<p><b>14.3</b> <i>Group size.</i> A group needs at least 1 member. There is no maximum size. You can belong to only one group at a time.</p>
+<p><b>14.4</b> <i>Defaults.</i> If you default on a loan, hire purchase or other financing, the funder deals with it based only on the terms you agreed with that funder in your agreement. Those terms are set by the funder, not by us.</p>
+<p><b>14.5</b> <i>Who you owe.</i> What you owe on any financing is owed to the funder under your agreement with it. This section does not create a debt to the funder, to us or to other members.</p>
+<p><b>14.6</b> <i>No joint liability.</i> Being in a group does not make you a guarantor of another member's loan. You are a guarantor only if you personally sign a guarantee with the funder.</p>
+<p><b>14.7</b> <i>Missed payments.</i> If you miss a payment on a loan, the funder deals with you directly under your agreement. We do not tell the other members of your group about your missed or defaulted payments.</p>
+<p><b>14.8</b> <i>Your existing loans.</i> Cancelling Membership, or leaving or changing group, does not end or change a loan you already have. It continues under your agreement with the funder.</p>
+<p><b>14.9</b> <i>Leaving or changing groups.</i> To leave your group or move to another, contact us at support@autofixer.fund. If your group's down payment plan stops applying to you, you must accept the new group's plan before any payment is taken under it.</p>
+<p><b>14.10</b> <i>Removal.</i> We may remove a member from a group, after 14 days’ written notice (or immediately if we suspect fraud), if they misuse the group or give false information. Removing someone does not release them from loans they already have.</p>
+<p><b>14.11</b> <i>Information about members.</i> To run groups, we share with the other members of your group your name and Membership ID and the group's status. Whether you have accepted the group's down payment plan is shared as clause 7.8 says. Our <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Notice</a> explains this.</p>
 <p><b>14.12</b> <i>Our role.</i> We organise groups and Membership. We do not guarantee any member's loan and we are not responsible for a member's default.</p>
-<p><b>14.13</b> <i>Joining a group by code.</i> To join an existing group you enter its Group ID. We then email a one-time code to the member who created the group (the "creator"). The creator decides whether to give you the code. When you enter the correct code, you are added to the group automatically. A code expires after 15 minutes and stops working after 5 wrong attempts. Never give a code to anyone you do not know and trust: it lets that person into your group, and makes you responsible, together with the rest of the group, for their defaults.</p>
+<p><b>14.13</b> <i>Joining a group by code.</i> To join an existing group you enter its Group ID. We then email a one-time code to the member who created the group (the "creator"). The creator decides whether to give you the code. When you enter the correct code, you are added to the group automatically. A code expires after 15 minutes and stops working after 5 wrong attempts. Never give a code to anyone you do not know and trust: it lets that person into your group.</p>
 <p><b>14.14</b> <i>The group creator.</i> The creator is a member like any other. The creator's only extra role is that join codes are sent to the creator's email address, so the creator decides who may join. You must keep your email account secure and tell us if you lose access to it. If a creator cannot be reached for 30 days or leaves, the members of the group may choose another member by majority vote to receive join codes, and we will send join codes to that member.</p>
-<p><b>14.15</b> <i>Groups below 5 members.</i> If a group has fewer than 5 members, for example because a member left or was removed, the benefits of its members pause until it has 5 members again. Loans that already exist continue under their terms, and group responsibility for them continues.</p>
+<p><b>14.15</b> <i>Group changes.</i> Your benefits depend on your own approval and on being linked to a group. They do not pause because other members leave or are removed. Loans that already exist continue under their terms.</p>
 <p><b>14.16</b> <i>Approval.</i> Your benefits start only after we have approved your Membership. We review each member to check your identity and payment, and that your phone number and email match before approving, and we may refuse or withdraw approval if we cannot confirm who you are, if information you gave is false, or if we think a group is not safe. If we refuse, we will tell you and refund your fee in full within 10 working days. Approval is decided member by member, so one member's approval does not approve another.</p>
 <p><b>14.17</b> <i>Email check.</i> When you sign up, we send a one-time code to the email address on your payment. Your Membership is created only when you enter the code. This protects you and your group from people using someone else's payment. You must use the email address you paid with.</p>
       </div>
       <p class="hint" id="termsHint">↓ Scroll to the end of the terms to unlock the boxes below</p>
       <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I have read the Membership Terms, including section 14 (Groups).</span></label>
-      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I understand that if another member of my group defaults, I and the other members may be responsible, as the Membership Terms and the lender's group agreement say.</span></label>
-      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I will only create or join a group with people I know and trust, and I will never give a join code to someone I do not know and trust.</span></label>
-      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I understand my Membership renews automatically each year until I cancel, and that cancelling does not end my responsibility for loans that already exist.</span></label>
-      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I agree that other members of my group may be told my name and Membership ID and, as the lender's group agreement says, if I miss a payment or default, the amount overdue.</span></label>
+      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I understand that Ecoswitch is only for people who financed, or want to finance, a vehicle, and that if I default, the funder deals with it under the terms I agree with that funder.</span></label>
+      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I will never give a join code to someone I do not know and trust, and I understand that the group creator sets the down payment plan but I only pay under it if I accept it myself.</span></label>
+      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I understand my Membership renews automatically each year until I cancel, and that cancelling does not change any loan I already have with a funder.</span></label>
+      <label class="ack locked"><input type="checkbox" class="ackbox" disabled><span>I agree that other members of my group may be told my name, my Membership ID and the group's status, and that they are not told if I miss a payment.</span></label>
       <button class="btn" id="signupBtn" type="button" disabled>Send me a verification code</button>
       <div id="codeBox" hidden style="margin-top:16px;">
         <p class="ok" id="codeMsg"></p>
@@ -181,8 +197,8 @@
     </div>
     <div class="card">
       <h2>2. Link a group</h2>
-      <p class="sub">Your benefits start when you are in a group of at least 5 members. Create your own group, or join one.</p>
-      <div class="warn">Members of a group share responsibility for defaults. Only join people you know and trust.</div>
+      <p class="sub">Your benefits start when you are in a group. You can create your own group (it can be just you), or join one.</p>
+      <div class="warn">Being in a group does not make you responsible for anyone else's loan. Only join people you know and trust.</div>
       <div class="two">
         <div>
           <button class="btn" id="createBtn" type="button">Create a new group</button>
@@ -213,7 +229,7 @@
       <p id="dCount" style="font-weight:600;"></p>
       <div class="bar"><i id="dBar" style="width:0"></i></div>
       <p class="sub" id="dMsg"></p>
-      <div class="warn" id="creatorNote" hidden>You created this group. Share the Group ID only with people you know and trust. When someone asks to join, a code is emailed to you. Give it to them only if you trust them: once they use it they join your group, and the group shares responsibility for their defaults.</div>
+      <div class="warn" id="creatorNote" hidden>You created this group. Share the Group ID only with people you know and trust. When someone asks to join, a code is emailed to you. Give it to them only if you trust them: once they use it they join your group.</div>
       <a class="btn" href="dashboard.html" style="margin-bottom:10px;">Open my dashboard</a>
       <button class="btn ghost" id="refreshBtn" type="button">Refresh</button>
     </div>
@@ -224,8 +240,8 @@
 <script>
   var API_BASE = window.AUTOFIXER_API || 'https://YOUR_PROJECT_REF.supabase.co/functions/v1'; // normally set via config.js
   var ANON_KEY = window.AUTOFIXER_ANON_KEY || '';
-  var TERMS_VERSION = 'm0.7-draft'; // must equal MEMBERSHIP_TERMS_VERSION on the server; change both when the terms text changes
-  var MIN_GROUP = 5;
+  var TERMS_VERSION = 'm0.9-draft'; // must equal MEMBERSHIP_TERMS_VERSION on the server; change both when the terms text changes
+  var MIN_GROUP = 1;
   var DEMO = API_BASE.indexOf('YOUR_PROJECT' + '_REF') !== -1 || API_BASE.indexOf('YOUR-REF') !== -1;
   var me = { id: '', token: '' }, termsRead = false;
 
@@ -250,7 +266,7 @@
   function demoSummary(){ var g = demoState.group; return { membershipId:'ECO-DEMO42', fullName:'Demo Member', status: g ? 'linked' : 'pending_group', approval:'pending', group: g ? { groupCode: g.code, memberCount: g.count, minimum: MIN_GROUP, active: g.count >= MIN_GROUP, isCreator: g.creator } : null, benefitsActive: false }; }
   function demoApi(path, body){
     if(path === '/signup/start') return { status:200, body:{ sent:true, email:'d***@mail.com', expiresInMinutes:15 } };
-    if(path === '/signup/verify'){ if(String(body.otp) !== '123456') return { status:400, body:{ error:'otp_wrong', attemptsLeft:4 } }; demoState.member = true; return { status:201, body:{ membershipId:'ECO-DEMO42', status:'pending_group', token:'demo-token-demo-token-demo' } }; }
+    if(path === '/signup/verify'){ if(String(body.otp) !== '123456') return { status:400, body:{ error:'otp_wrong', attemptsLeft:4 } }; demoState.member = true; return { status:201, body:{ membershipId:'ECO-DEMO42', status:'pending_group', cardSaved:true, token:'demo-token-demo-token-demo' } }; }
     if(path === '/login') return { status:200, body:{ token:'demo-token-demo-token-demo', membershipId:'ECO-DEMO42' } };
     if(path === '/status') return demoState.member ? { status:200, body: demoSummary() } : { status:404, body:{ error:'not_found' } };
     if(path === '/group/create'){ demoState.group = { code:'GRP-DEMO77', count:1, creator:true }; return { status:201, body: demoSummary() }; }
@@ -347,6 +363,7 @@
       $('signupVerifyBtn').disabled = false;
       if(res.status === 200 || res.status === 201){
         me = { id: res.body.membershipId, token: res.body.token }; remember(); $('fPw').value = ''; $('fPw2').value = '';
+        $('cardWarn').hidden = res.body.cardSaved !== false; // shown only when the card could not be saved for automatic payments
         return api('/status', {}).then(function(s){ if(s.status === 200) render(s.body); else fail('signupErr', s); });
       }
       fail('signupErr', res); if(res.body && res.body.error === 'otp_wrong') show('signupErr', TEXT.otp_wrong + ' ' + res.body.attemptsLeft + ' tries left.');
