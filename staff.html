@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Autofixer Admin</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +35,7 @@
   /* LOGIN */
   .login{min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px;}
   .login-card{width:100%; max-width:380px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:32px 28px;}
-  .brand{font-family:'Archivo Black',sans-serif; font-size:1.4rem;} .brand span{color:var(--amber);}
+  .brand{font-family:'Archivo Black',sans-serif; font-size:1.4rem;} .brand span{color:#EE732F;} .brand{display:flex; align-items:center; gap:9px;} .bimg{width:30px; height:30px; border-radius:7px; flex:none;}
   .login-card p.lead{color:var(--dim); font-size:0.93rem; margin:8px 0 22px;}
   .login-card label{display:block; font-size:0.85rem; color:var(--dim);}
   .login-card input{display:block; width:100%; margin:6px 0 16px;}
@@ -80,6 +83,7 @@
     .rr{flex-direction:column;} .thumb{flex:none;} .thumb img{width:100%; height:220px;}
     .bar{padding:12px 16px;} .wrap{padding:18px 14px 80px;}
   }
+  .wm{font-weight:inherit; white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -87,7 +91,7 @@
 <!-- SIGN IN -->
 <div class="login" id="login">
   <form class="login-card" id="loginForm">
-    <div class="brand">Auto<span>fixer</span> Admin</div>
+    <div class="brand"><img class="bimg" src="logo-icon.png" alt="" width="30" height="30"><b class="wm">Auto<span>fixer</span> Admin</b></div>
     <p class="lead">Sign in to see repair requests and workshop applications.</p>
     <label for="pw">Password</label>
     <input id="pw" type="password" autocomplete="current-password" required>
@@ -100,7 +104,7 @@
 <!-- APP -->
 <div id="app" hidden>
   <div class="bar">
-    <div class="brand">Auto<span>fixer</span> Admin</div>
+    <div class="brand"><img class="bimg" src="logo-icon.png" alt="" width="30" height="30"><b class="wm">Auto<span>fixer</span> Admin</b></div>
     <span><a class="btn ghost" href="funding.html" style="text-decoration:none;display:inline-block;margin-right:8px;">Funding</a><button class="btn ghost" id="signOut">Sign out</button></span>
   </div>
   <div class="wrap">
@@ -111,6 +115,7 @@
       <button class="tab" id="tabPay">Direct payments <span class="count zero" id="cPay">0</span></button>
       <button class="tab" id="tabWs">Workshops <span class="count" id="cWs">0</span></button>
       <button class="tab" id="tabMem">Members <span class="count zero" id="cMem">0</span></button>
+      <button class="tab" id="tabDraw">Draw</button>
     </div>
 
     <section id="viewReq">
@@ -132,10 +137,27 @@
 
     <section id="viewMem" hidden>
       <p class="sub" id="memNote" style="color:var(--dim);margin-bottom:14px;"></p>
+      <div class="row" style="margin:0 0 18px;"><button class="btn ghost" id="runDp" type="button">Run today's down payment deductions now</button></div>
       <h3 style="margin-bottom:10px;">Groups</h3>
       <div class="list" id="grpList"></div>
       <h3 style="margin:22px 0 10px;">Members</h3>
       <div class="list" id="memList"></div>
+    </section>
+
+    <section id="viewDraw" hidden>
+      <p class="banner" id="drawLegacy" hidden>Your database still lists the old specific cars as the draw options. The home page already shows Petrol, Hybrid and Electric, but the prize and winner emails would still name the old cars. Fix: run the database script (01_schema_sql) again in Supabase, then refresh this page.</p>
+      <p class="banner" id="drawOff" hidden>The monthly draw is switched OFF. Nothing can be entered, spun or drawn until the secret DRAW_ENABLED is set to 1.</p>
+      <p class="sub" style="color:var(--dim);margin-bottom:14px;">Winners are picked automatically on the 21st of each month, starting 21 December 2026. Winners are emailed straight away; names are not published. Contact each winner within 3 working days.</p>
+      <h3 style="margin-bottom:10px;">Vehicle types</h3>
+      <div class="list" id="drawVehicles"></div>
+      <h3 style="margin:22px 0 10px;">Entries for the next draw (which vehicle type members want)</h3>
+      <div class="card" id="drawDemand"></div>
+      <h3 style="margin:22px 0 10px;">Run a draw</h3>
+      <div class="card"><label style="display:block;color:var(--dim);font-size:.85rem;">Draw to run (YYYY-MM, the month of the 21st)<input id="drawMonth" style="display:block;width:100%;margin-top:6px;" placeholder="2026-12"></label>
+        <div class="row"><button class="btn ghost" id="drawDry" type="button">Check who would be in (does nothing)</button><button class="btn" id="drawRun" type="button">Run the draw now</button></div>
+        <p class="meta" id="drawRunMsg" style="margin-top:10px;"></p></div>
+      <h3 style="margin:22px 0 10px;">Past draws</h3>
+      <div class="list" id="drawList"></div>
     </section>
 
     <section id="viewWs" hidden>
@@ -198,7 +220,7 @@
     $('app').hidden = true; $('login').hidden = false; $('pw').value = '';
   });
   function start(fromForm){
-    Promise.all([loadRequests(), loadWorkshops(), loadMembers(), loadBookings(), loadPayments()]).then(function(){
+    Promise.all([loadRequests(), loadWorkshops(), loadMembers(), loadDraw(), loadBookings(), loadPayments()]).then(function(){
       try { sessionStorage.setItem('af_admin_pw', password); } catch(e){}
       $('login').hidden = true; $('app').hidden = false; $('demoBanner').hidden = !DEMO;
       renderAll();
@@ -216,7 +238,7 @@
 
   // ---- Tabs ----
   function showTab(name){
-    ['Req','Book','Pay','Ws','Mem'].forEach(function(k){
+    ['Req','Book','Pay','Ws','Mem','Draw'].forEach(function(k){
       $('view' + k).hidden = name !== k.toLowerCase();
       $('tab' + k).classList.toggle('active', name === k.toLowerCase());
     });
@@ -226,6 +248,7 @@
   $('tabPay').addEventListener('click', function(){ showTab('pay'); });
   $('tabWs').addEventListener('click', function(){ showTab('ws'); });
   $('tabMem').addEventListener('click', function(){ showTab('mem'); });
+  $('tabDraw').addEventListener('click', function(){ showTab('draw'); });
 
   // ---- Repair requests ----
   function loadRequests(){ return api('/repairs/admin?status=all').then(function(j){ requests = j.requests || []; }); }
@@ -338,14 +361,14 @@
   });
 
   // ---- Members and groups ----
-  var members = [], groups = [], MIN = 5, membersOn = false;
+  var members = [], groups = [], MIN = 1, membersOn = false;
   function loadMembers(){
-    return api('/members/admin').then(function(j){ members = j.members || []; groups = j.groups || []; MIN = j.minimum || 5; membersOn = true; })
+    return api('/members/admin').then(function(j){ members = j.members || []; groups = j.groups || []; MIN = j.minimum || 1; membersOn = true; })
       .catch(function(e){ if(e && e.message === 'auth') throw e; membersOn = false; members = []; groups = []; });
   }
   var MSTATUS = { pending_group:['No group yet','amber'], linked:['In a group','green'], cancelled:['Cancelled','grey'] };
   function renderMembers(){
-    $('memNote').textContent = membersOn ? 'Benefits need three things: the member is in a group, the group has at least ' + MIN + ' members, and you have approved the member.  Approve each member here.' : 'The membership function is not set up yet. Deploy the members function (see the launch guide).';
+    $('memNote').textContent = membersOn ? 'Benefits need three things: the member is in a group (a group can be just one member) and you have approved the member. Daily down payments are only taken from members of an active group. Approve each member here.' : 'The membership function is not set up yet. Deploy the members function (see the launch guide).';
     $('grpList').innerHTML = groups.length ? groups.map(function(g){
       return '<article class="card"><div class="top"><h3>' + esc(g.group_code) + '</h3><span class="pill ' + (g.active ? 'green' : 'amber') + '">' + (g.active ? 'Active' : 'Forming') + '</span></div>' +
         '<p class="meta">' + g.member_count + ' of ' + MIN + ' members \u00b7 created by ' + esc(g.creator || '') + ' \u00b7 ' + esc(new Date(g.created_at).toLocaleDateString()) + '</p></article>';
@@ -365,6 +388,7 @@
         '<p class="meta"><a href="tel:+' + esc(m.phone) + '">' + esc(m.phone) + '</a> \u00b7 ' + esc(m.email) + '</p>' +
         '<p class="meta">' + st[0] + ' \u00b7 ' + (m.group_code ? 'Group ' + esc(m.group_code) + ' (' + (m.group_size || 0) + ' of ' + MIN + ')' : 'Not in a group') + ' \u00b7 payment ' + esc(m.paystack_reference) + '</p>' +
         '<p class="meta">Terms ' + esc(m.terms_version || '') + (m.terms_accepted_at ? ' accepted ' + esc(new Date(m.terms_accepted_at).toLocaleString()) : '') + (m.accepted_ip ? ' from ' + esc(m.accepted_ip) : '') + '</p>' +
+        (m.dp ? '<p class="meta">Down payments: ' + naira(m.dp.paid_kobo / 100) + ' of ' + naira(m.dp.target_kobo / 100) + ' \u00b7 ' + esc(m.dp.status) + (m.dp.plan_status !== 'active' ? ' (old plan)' : '') + '</p>' : '') +
         (m.approval_note ? '<p class="meta">Note: ' + esc(m.approval_note) + '</p>' : '') +
         '<div class="row">' + btns + '</div></article>';
     }).join('') : '<p class="empty">No members yet.</p>';
@@ -384,6 +408,54 @@
       .then(loadMembers).then(renderAll).catch(function(){ el.disabled = false; alert('Could not save. Please try again.'); });
   });
 
+
+  $('runDp').addEventListener('click', function(){
+    if(!window.confirm("Take today's down payments from every member who is due? It is safe to press this more than once: nobody is charged twice for the same day.")) return;
+    var b = $('runDp'); b.disabled = true;
+    api('/members/admin/dp/run', { method: 'POST', body: '{}' }).then(function(r){
+      b.disabled = false; alert('Done. Charged: ' + r.charged + ', failed: ' + r.failed + ', still processing: ' + r.pending + (r.recovered ? ', recovered late payments: ' + r.recovered : '') + '.');
+      return loadMembers().then(renderAll);
+    }).catch(function(){ b.disabled = false; alert('Could not run. Please try again.'); });
+  });
+
+  // ---- Monthly draw ----
+  var drawData = { enabled: false, vehicles: [], draws: [] };
+  function loadDraw(){ return api('/members/draw/admin').then(function(j){ drawData = j; }).catch(function(e){ if(e && e.message === 'auth') throw e; drawData = { enabled: false, vehicles: [], draws: [] }; }); }
+  function renderDraw(){
+    $('drawOff').hidden = !!drawData.enabled;
+    $('drawLegacy').hidden = !((drawData.vehicles || []).length && (drawData.vehicles || []).every(function(v){ return !v.category; }));
+    $('drawVehicles').innerHTML = (drawData.vehicles || []).map(function(v){
+      return '<article class="card"><div class="top"><h3>' + esc(v.name) + ' <span class="meta">' + esc(v.color) + '</span></h3><span class="pill ' + (v.available ? 'green' : 'grey') + '">' + (v.available ? 'Available' : 'Allocated / off') + '</span></div>' +
+        '<div class="row"><button class="btn ghost" data-vehicle="' + v.id + '" data-avail="' + (v.available ? '0' : '1') + '" type="button">' + (v.available ? 'Mark as not available' : 'Mark as available again') + '</button></div></article>';
+    }).join('') || '<p class="empty">No vehicles yet. Run the database script.</p>';
+    var tm = drawData.thisMonth;
+    $('drawDemand').innerHTML = tm ? '<p class="meta" style="margin-bottom:8px;">Draw ' + esc(tm.month) + ' (21st) &middot; payments counted from the 22nd of the month before. Each member chooses one vehicle type. People who paid but have not chosen a vehicle type: <b style="color:var(--paper);">' + tm.paidNotOptedIn + '</b></p>' + (tm.demand || []).map(function(d){ return '<p style="margin-top:6px;"><b>' + esc(d.name) + '</b>: ' + d.optedIn + ' chose it, ' + d.paidThisMonth + ' have paid in this period</p>'; }).join('') : '<p class="meta">No data yet.</p>';
+    $('drawList').innerHTML = (drawData.draws || []).map(function(d){
+      var ws = (d.winners || []).map(function(w){
+        var tag = w.voided ? '<span class="pill red">Cancelled</span>' : '';
+        var btns = w.voided ? '' : '<button class="btn danger" data-win="' + esc(d.month) + '|' + w.memberId + '|void" type="button">Cancel this win</button>';
+        return '<p class="meta" style="margin-top:10px;"><b style="color:var(--paper);">' + esc(w.fullName || w.firstName) + '</b> (' + esc(w.membershipId) + ') won the <b>' + esc(w.vehicleName) + '</b> ' + tag + '<br><a href="tel:+' + esc(w.phone) + '">' + esc(w.phone) + '</a> \u00b7 ' + esc(w.email) + '</p><div class="row">' + btns + '</div>';
+      }).join('') || '<p class="meta">No winners.</p>';
+      return '<article class="card"><div class="top"><h3>' + esc(d.month) + '</h3><span class="pill ' + (d.status === 'drawn' ? 'green' : 'amber') + '">' + esc(d.status) + '</span></div><p class="meta">' + (d.participants || 0) + ' eligible \u00b7 drawn ' + esc(d.drawnAt ? new Date(d.drawnAt).toLocaleString() : '') + '</p>' + ws + '</article>';
+    }).join('') || '<p class="empty">No draws yet.</p>';
+  }
+  $('viewDraw').addEventListener('click', function(e){
+    var v = e.target.closest('[data-vehicle]'), w = e.target.closest('[data-win]');
+    if(v){ v.disabled = true; api('/members/draw/admin/vehicle/' + v.dataset.vehicle, { method: 'PATCH', body: JSON.stringify({ available: v.dataset.avail === '1' }) }).then(loadDraw).then(renderAll).catch(function(){ v.disabled = false; alert('Could not save.'); }); }
+    if(w){ var p = w.dataset.win.split('|'); if(p[2] === 'void' && !window.confirm('Cancel this win? The vehicle goes back into the pool and the member loses the early allocation.')) return;
+      w.disabled = true; api('/members/draw/admin/winner', { method: 'POST', body: JSON.stringify({ month: p[0], memberId: Number(p[1]), action: p[2] }) }).then(loadDraw).then(renderAll).catch(function(){ w.disabled = false; alert('Could not save.'); }); }
+  });
+  function runDraw(dry){
+    var month = $('drawMonth').value.trim();
+    if(!dry && !window.confirm('Run the draw' + (month ? ' for ' + month : '') + ' now? A draw can only happen once, and winners are emailed immediately.')) return;
+    $('drawRunMsg').textContent = 'Working\u2026';
+    api('/members/draw/admin/run', { method: 'POST', body: JSON.stringify({ month: month || undefined, dryRun: dry }) }).then(function(r){
+      $('drawRunMsg').textContent = r.status === 'already_drawn' ? 'That draw has already happened.' : r.status === 'before_first_draw' ? 'That is before the first draw (21 December 2026).' : dry ? ('Would be: ' + r.optedIn + ' chose a vehicle type (' + (r.pools || []).map(function(p){ return p.vehicle + ': ' + p.eligible + ' of ' + p.optedIn + ' eligible'; }).join('; ') + '), ' + r.paidNotOptedIn + ' paid but did not opt in, so ' + r.winnersWouldBe + ' winner(s).') : ('Done: ' + r.winners + ' winner(s) from ' + r.eligible + ' eligible members.');
+      return loadDraw().then(renderAll);
+    }).catch(function(){ $('drawRunMsg').textContent = 'Could not run. If the draw is switched off, set DRAW_ENABLED to 1 first.'; });
+  }
+  $('drawDry').addEventListener('click', function(){ runDraw(true); });
+  $('drawRun').addEventListener('click', function(){ runDraw(false); });
 
   // ---- Workshops ----
   function loadWorkshops(){ return api('/workshops/admin?status=all').then(function(j){ workshops = j.workshops || []; }); }
@@ -429,7 +501,7 @@
     var pendingCount = workshops.filter(function(w){ return w.status === 'pending'; }).length;
     $('cReq').textContent = newCount; $('cReq').classList.toggle('zero', !newCount);
     $('cWs').textContent = pendingCount; $('cWs').classList.toggle('zero', !pendingCount);
-    renderRequests(); renderBookings(); renderPayments(); renderWorkshops(); renderMembers();
+    renderRequests(); renderBookings(); renderPayments(); renderWorkshops(); renderMembers(); renderDraw();
   }
 
   // ---- Demo data (only used while the backend isn't connected) ----
@@ -437,19 +509,20 @@
   var demo = {
     requests: [
       { reference:'RR-A1B2C3D4', name:'Amaka Obi', phone:'2348030000001', vehicle_plate:'LAG-234-KJA', workshop_id:1, workshop_name:"Ade's Auto Clinic", mechanic_name:'Ade Bello',
-        workshops:{ name:"Ade's Auto Clinic", contact_name:'Ade Bello', phone:'0803 111 2222', phone_normalized:'2348031112222', address:'12 Allen Avenue, Ikeja', city:'Lagos' },
+        workshops:{ name:"Ade's Auto Clinic", contact_name:'Ade Bello', phone:'0803 111 2222', phone_normalized:'2348031112222', address:'12 Allen Avenue, Ikeja', city:'Lagos State' },
         parts_cost:68000, labor_cost:12000, total_cost:80000, status:'new', created_at:new Date().toISOString(), invoice_url:SAMPLE_INVOICE, notes:'', partner_reference:'' },
       { reference:'RR-E5F6A7B8', name:'Tunde Bakare', phone:'2348050000002', vehicle_plate:'ABJ-882-XY', workshop_id:null, workshop_name:'Roadside Garage',
         workshops:null, parts_cost:24500, labor_cost:8000, total_cost:32500, status:'sent_to_partner', created_at:new Date(Date.now()-86400000).toISOString(), invoice_url:SAMPLE_INVOICE, notes:'Sent file by email.', partner_reference:'' }
     ],
     workshops: [
-      { id:1, name:"Ade's Auto Clinic", contact_name:'Ade Bello', phone:'0803 111 2222', phone_normalized:'2348031112222', email:'ade@example.com', city:'Lagos', address:'12 Allen Avenue, Ikeja', specialties:['Engine','Brakes'], status:'approved', terms_version:'w0.2-draft' },
-      { id:2, name:'Precision Auto Care', contact_name:'Grace Yakubu', phone:'0805 333 4444', phone_normalized:'2348053334444', email:'grace@example.com', city:'Abuja', address:'9 Ademola Adetokunbo St, Wuse 2', specialties:['Brakes','Tyres'], status:'pending', terms_version:'w0.2-draft', terms_accepted_at:new Date().toISOString() }
+      { id:1, name:"Ade's Auto Clinic", contact_name:'Ade Bello', phone:'0803 111 2222', phone_normalized:'2348031112222', email:'ade@example.com', city:'Lagos State', address:'12 Allen Avenue, Ikeja', specialties:['Engine','Brakes'], status:'approved', terms_version:'w0.2-draft' },
+      { id:2, name:'Precision Auto Care', contact_name:'Grace Yakubu', phone:'0805 333 4444', phone_normalized:'2348053334444', email:'grace@example.com', city:'Federal Capital Territory (Abuja)', address:'9 Ademola Adetokunbo St, Wuse 2', specialties:['Brakes','Tyres'], status:'pending', terms_version:'w0.2-draft', terms_accepted_at:new Date().toISOString() }
     ]
   };
   function demoApi(path, opts){
     var out = {};
-    if(path.indexOf('/members/admin') === 0 && opts.method !== 'PATCH') out = demo.membersList ? { minimum:5, groups:demo.groupsList, members:demo.membersList } : { minimum:5, groups:[{ group_code:'GRP-4M8X2A', creator:'ECO-K7M2QP', member_count:5, active:true, created_at:new Date().toISOString() },{ group_code:'GRP-9Q2WJT', creator:'ECO-H3N8VD', member_count:3, active:false, created_at:new Date().toISOString() }],
+    if(path === '/members/admin/dp/run') return Promise.resolve({ date: 'demo', charged: 0, failed: 0, pending: 0 });
+    if(path.indexOf('/members/admin') === 0 && opts.method !== 'PATCH') out = demo.membersList ? { minimum:1, groups:demo.groupsList, members:demo.membersList } : { minimum:1, groups:[{ group_code:'GRP-4M8X2A', creator:'ECO-K7M2QP', member_count:5, active:true, created_at:new Date().toISOString() },{ group_code:'GRP-9Q2WJT', creator:'ECO-H3N8VD', member_count:3, active:false, created_at:new Date().toISOString() }],
       members:[{ membership_id:'ECO-K7M2QP', full_name:'Amaka Obi', phone:'2348030000001', email:'amaka@example.com', status:'linked', approval_status:'approved', group_size:5, group_code:'GRP-4M8X2A', paystack_reference:'T84920', terms_version:'m0.7-draft', created_at:new Date().toISOString() },
                { membership_id:'ECO-P5R6TX', full_name:'Tunde Bakare', phone:'2348050000002', email:'tunde@example.com', status:'linked', approval_status:'pending', group_size:3, group_code:'GRP-9Q2WJT', paystack_reference:'T84931', terms_version:'m0.7-draft', created_at:new Date().toISOString() }] };
     else if(path.indexOf('/repairs/admin') === 0) out = { requests: demo.requests };
