@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Ecoswitch member dashboard</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0F2E22; --card:#163D2E; --ink:#EAF6F0; --dim:#9FC9B8; --line:rgba(234,246,240,0.16); --accent:#5EEAA6; --warn:#F2A93B; --err:#FF8F85; --code:#0B1F17;
@@ -20,13 +24,20 @@
   .sub{color:var(--dim); font-size:0.92rem; margin-bottom:14px;}
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px;}
   label{display:block; font-size:0.85rem; color:var(--dim); margin-bottom:14px;}
-  input[type=text],input[type=password]{display:block; width:100%; margin-top:6px; padding:12px; font-size:16px; font-family:inherit; color:var(--ink); background:var(--code); border:1px solid var(--line); border-radius:6px;}
+  input[type=text],input[type=tel],input[type=number],input[type=date],input[type=password]{display:block; width:100%; margin-top:6px; padding:12px; font-size:16px; font-family:inherit; color:var(--ink); background:var(--code); border:1px solid var(--line); border-radius:6px;}
   .btn{display:block; width:100%; text-align:center; background:var(--accent); color:#0F2E22; font-weight:700; font-size:1rem; padding:14px; border:none; border-radius:6px; cursor:pointer; font-family:inherit; text-decoration:none; -webkit-appearance:none;}
-  .btn:disabled{opacity:0.4; cursor:not-allowed;} .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:600;}
+  .btn:disabled{opacity:0.4; cursor:not-allowed;} .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:600;} .btn.danger{background:transparent; color:var(--err); border:1px solid var(--err); font-weight:600;}
+  .btn.small{display:inline-block; width:auto; padding:9px 16px; font-size:0.88rem;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;} .row .btn{flex:1;}
   .err{color:var(--err); font-size:0.9rem; margin-top:12px;}
   .pill{display:inline-block; font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:20px; background:rgba(234,246,240,0.1); color:var(--dim); margin:0 6px 6px 0;}
   .pill.green{background:rgba(94,234,166,0.16); color:var(--accent);} .pill.amber{background:rgba(242,169,59,0.16); color:var(--warn);} .pill.red{background:rgba(255,143,133,0.16); color:var(--err);}
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0;}
+  .tile{background:var(--code); border:1px solid var(--line); border-radius:8px; padding:12px 10px; text-align:center;} .tile small{display:block; color:var(--dim); font-size:0.74rem;} .tile b{font-size:1.05rem;}
   .bar{height:12px; background:var(--code); border-radius:6px; overflow:hidden; margin:8px 0 4px;} .bar i{display:block; height:100%; background:var(--accent);}
+  .warn{border-left:4px solid var(--warn); padding:10px 12px; background:rgba(242,169,59,0.08); border-radius:4px; font-size:0.86rem; margin:12px 0;}
+  .consent{display:flex; gap:10px; align-items:flex-start; font-size:0.86rem; line-height:1.5; background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; margin:12px 0;} .consent input{margin-top:3px; width:18px; height:18px; flex:none; accent-color:var(--accent);}
+  table{width:100%; border-collapse:collapse; font-size:0.88rem;} th,td{text-align:left; padding:9px 4px; border-bottom:1px solid var(--line);} th{color:var(--dim); font-weight:600;} td.r,th.r{text-align:right;}
   .muted{color:var(--dim); font-size:0.88rem;} .link{background:none; border:none; color:var(--dim); text-decoration:underline; font-size:0.86rem; cursor:pointer; font-family:inherit; padding:6px 0;}
   .idbox{background:var(--code); border:1px dashed var(--accent); border-radius:8px; padding:12px; text-align:center; margin:12px 0;} .idbox small{display:block; color:var(--dim); font-size:0.76rem;} .idbox b{font-size:1.25rem; letter-spacing:0.08em;}
   .ritem{border-top:1px solid var(--line); padding:14px 0;} .ritem:first-of-type{border-top:none; padding-top:6px;} .rtop{display:flex; justify-content:space-between; gap:10px; align-items:flex-start; flex-wrap:wrap;}
@@ -34,6 +45,7 @@
   .steps li.done{color:var(--ink);} .steps li.done .dot{background:#5EA671; border-color:#5EA671; color:#0F2E22;} .steps li.now{color:var(--ink);} .steps li.now .dot{border-color:var(--accent); color:var(--accent);} .steps small{display:block; color:var(--dim);}
   .stars{display:flex; gap:6px; margin:10px 0 14px;} .stars button{flex:1; background:var(--code); border:1px solid var(--line); color:var(--dim); border-radius:8px; font-size:1.4rem; padding:8px 0; cursor:pointer;} .stars button.on{color:var(--warn); border-color:var(--warn); background:rgba(242,169,59,.12);}
   .finishbox{background:var(--code); border:1px solid var(--line); border-radius:8px; padding:14px; margin-top:10px;} textarea{display:block; width:100%; margin-top:6px; padding:12px; font-size:16px; font-family:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; min-height:70px; resize:vertical;}
+  @media (max-width:520px){.tiles{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -59,17 +71,23 @@
   var API_BASE = window.AUTOFIXER_API || 'https://YOUR_PROJECT_REF.supabase.co/functions/v1'; // normally set via config.js
   var ANON_KEY = window.AUTOFIXER_ANON_KEY || '';
   var CONFIGURED = API_BASE.indexOf('YOUR_PROJECT' + '_REF') === -1 && API_BASE.indexOf('YOUR-REF') === -1;
-  var me = null, data = null; // me = { id, token }; data = membership summary
+  var me = null, data = null, summary = null, formOpen = false; // me = { id, token }; data = down payment overview; summary = membership + group status
   var repairs = null, rate = {}; // repairs = null while not loaded or not available
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function show(id, msg){ var e = $(id); e.textContent = msg || ''; e.hidden = !msg; }
   function N(kobo){ return '\u20a6' + (Number(kobo || 0) / 100).toLocaleString('en-NG', { maximumFractionDigits: 2 }); }
+  function D(iso){ if(!iso) return ''; var p = String(iso).slice(0, 10).split('-'); var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return Number(p[2]) + ' ' + m[Number(p[1]) - 1] + ' ' + p[0]; }
 
   var TEXT = {
     invalid_login:'Wrong Membership ID or password. If you forgot your password, set a new one from the link below.', session_expired:'Your sign-in has ended. Please sign in again.',
-    not_configured:'This page could not find the backend address. Check config.js.'
+    not_found:'We could not find that Membership ID with that phone number.', no_group:'Join or create a group first.', not_creator:'Only the person who created the group can set the plan.',
+    invalid_amount:'Please check the amounts. The daily amount must be between the limits shown, and the target must be at least the daily amount.', invalid_start:'Pick a start date from tomorrow, up to 30 days ahead.',
+    consent_required:'Please tick the box to give your permission.', plan_changed:'The plan was changed by your group creator. The page has been updated, please read it again.',
+    not_approved:'Your membership has not been approved yet, so you cannot start payments. We will approve you after our checks.', no_reusable_card:'The card you paid with cannot be charged automatically, so we cannot start daily payments on it. Please contact support@autofixer.fund.',
+    group_not_active:'Your group needs at least 1 member before daily payments can start.',
+    already_completed:'You have already paid your target in full.', nothing_to_stop:'There is nothing to stop.', no_plan:'There is no active plan.', not_configured:'This page could not find the backend address. Check config.js.'
   };
   function api(path, body){
     if(!CONFIGURED) return Promise.resolve({ status: 0, body: { error: 'not_configured' } });
@@ -79,13 +97,18 @@
     return fetch(API_BASE + '/members' + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, body: j }; }); });
   }
+  function leave(msg){ try{ sessionStorage.removeItem('eco_me'); }catch(e){} me = null; data = null; summary = null; repairs = null; rate = {}; $('main').hidden = true; $('signOut').hidden = true; $('loginCard').hidden = false; show('lErr', msg || ''); show('topErr', ''); }
   function fapi(path, body){
     if(!CONFIGURED) return Promise.resolve({ status: 0, body: {} });
     var h = { 'Content-Type': 'application/json' }; if(ANON_KEY){ h['apikey'] = ANON_KEY; h['Authorization'] = 'Bearer ' + ANON_KEY; } if(me && me.token) h['x-member-token'] = me.token;
     return fetch(API_BASE + '/funding' + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, body: j }; }); });
   }
-  function leave(msg){ try{ sessionStorage.removeItem('eco_me'); }catch(e){} me = null; data = null; repairs = null; rate = {}; $('main').hidden = true; $('signOut').hidden = true; $('loginCard').hidden = false; show('lErr', msg || ''); show('topErr', ''); }
   function loadRepairs(){ return fapi('/member/repairs').then(function(r){ repairs = r.status === 200 ? r.body.repairs : null; if(data) render(); }).catch(function(){ repairs = null; }); }
+  function say(res){
+    var e = res.body && res.body.error;
+    if(e === 'session_expired') return leave(TEXT.session_expired);
+    show('topErr', TEXT[e] || 'Something went wrong. Please check your connection and try again.');
+  }
 
   // ---------- sign in ----------
   function remember(){ try{ sessionStorage.setItem('eco_me', JSON.stringify(me)); }catch(e){} }
@@ -102,27 +125,84 @@
   });
   $('signOut').addEventListener('click', function(){ if(me && me.token) api('/logout').catch(function(){}); leave(''); });
   function load(cb){
-    api('/status').then(function(res){
-      if(res.status === 200){ data = res.body; show('topErr', ''); render(); loadRepairs(); if(cb) cb(true, res); }
-      else { if(res.body && res.body.error === 'session_expired') return leave(TEXT.session_expired); if(cb) cb(false, res); else show('topErr', 'Something went wrong. Please try again.'); }
-    }).catch(function(){ if(cb) cb(false, { body: {} }); else show('topErr', 'Something went wrong. Please check your connection and try again.'); });
+    Promise.all([api('/dp/overview'), api('/status')]).then(function(rs){
+      var res = rs[0];
+      if(res.status === 200){ data = res.body; summary = rs[1].status === 200 ? rs[1].body : null; show('topErr', ''); render(); loadRepairs(); if(cb) cb(true, res); }
+      else { if(cb) cb(false, res); else say(res); }
+    }).catch(function(){ if(cb) cb(false, { body: {} }); else say({ body: {} }); });
   }
 
   // ---------- pieces ----------
+  var DPLABEL = { active:['Payments active','green'], paused:['Paused','amber'], stopped:['Stopped','grey'], completed:['Complete','green'], not_accepted:['Not accepted yet','amber'] };
   function profile(d){
-    var ap = d.approval, apPill = ap === 'approved' ? '<span class="pill green">Approved</span>' : ap === 'rejected' ? '<span class="pill red">Not approved</span>' : '<span class="pill amber">Waiting for approval</span>';
-    return '<div class="card"><h1>' + esc(d.fullName) + '</h1><div class="idbox"><small>Membership ID</small><b>' + esc(d.membershipId) + '</b></div>' + apPill +
+    var ap = d.member.approval, apPill = ap === 'approved' ? '<span class="pill green">Approved</span>' : ap === 'rejected' ? '<span class="pill red">Not approved</span>' : '<span class="pill amber">Waiting for approval</span>';
+    return '<div class="card"><h1>' + esc(d.member.fullName) + '</h1><div class="idbox"><small>Membership ID</small><b>' + esc(d.member.membershipId) + '</b></div>' + apPill +
       (d.group ? '<span class="pill">Group ' + esc(d.group.groupCode) + '</span>' + (d.group.isCreator ? '<span class="pill green">Group creator</span>' : '') : '<span class="pill amber">No group yet</span>') +
-      (d.benefitsActive ? '<span class="pill green">Benefits active</span>' : '') + '</div>';
+      (summary && summary.benefitsActive ? '<span class="pill green">Benefits active</span>' : '') +
+      (d.card ? '<span class="pill">' + (d.card.reusable ? 'Card ending ' + esc(d.card.last4) : 'Card cannot be charged automatically') + '</span>' : '<span class="pill amber">No saved card</span>') + '</div>';
   }
-  function groupCard(d){
-    if(!d.group) return '<div class="card"><h2>Your group</h2><p class="sub">Your benefits start when you are in a group of at least 5 members. <a href="join.html">Create or join a group</a>.</p></div>';
-    var g = d.group, pct = Math.min(100, Math.round(g.memberCount * 100 / g.minimum));
-    var msg = d.benefitsActive ? 'Your group has ' + g.minimum + ' or more members and our team has approved you. Your member benefits are active.'
-      : d.approval === 'rejected' ? 'Our team could not approve your membership. Please contact support@autofixer.fund.'
-      : g.active ? 'Your group is complete. Your membership is waiting for approval by our team. Benefits start once you are approved.'
-      : 'Your benefits start when your group has ' + g.minimum + ' members and our team has approved you. Share your Group ID only with people you know and trust.';
-    return '<div class="card"><h2>Your group</h2><div class="idbox"><small>Group ID</small><b>' + esc(g.groupCode) + '</b></div><p style="font-weight:600;">' + g.memberCount + ' of ' + g.minimum + ' members' + (g.memberCount >= g.minimum ? '' : ' needed') + '</p><div class="bar"><i style="width:' + pct + '%"></i></div><p class="sub" style="margin-top:8px;">' + esc(msg) + '</p></div>';
+  function groupProgress(){
+    if(!summary) return '';
+    if(!summary.group) return '<div class="card"><h2>Your group</h2><p class="sub">Your benefits start when you are in a group (it can be just you). <a href="join.html">Create or join a group</a>.</p></div>';
+    var g = summary.group, pct = Math.min(100, Math.round(g.memberCount * 100 / g.minimum));
+    var msg = summary.benefitsActive ? 'You are in a group and our team has approved you. Your member benefits are active.'
+      : summary.approval === 'rejected' ? 'Our team could not approve your membership. Please contact support@autofixer.fund.'
+      : g.active ? 'Your membership is waiting for approval by our team. Benefits start once you are approved.'
+      : 'Your benefits start once our team has approved you.';
+    return '<div class="card"><h2>Your group</h2><div class="idbox"><small>Group ID</small><b>' + esc(g.groupCode) + '</b></div><p style="font-weight:600;">' + g.memberCount + (g.memberCount === 1 ? ' member' : ' members') + ' in your group</p><p class="sub" style="margin-top:8px;">' + esc(msg) + '</p></div>';
+  }
+  function planForm(d){
+    var l = d.limits;
+    return '<div class="card"><h2>' + (d.plan ? 'Replace the down payment plan' : 'Set the down payment plan') + '</h2>' +
+      '<p class="sub">This is the amount that will be taken from <b>each member who accepts</b>, once a day. Nothing is taken from anyone until they accept it themselves.</p>' +
+      (d.plan ? '<div class="warn">Replacing the plan stops the current one. Every member, including you, must accept the new plan again.</div>' : '') +
+      '<label>Amount per day (\u20a6)<input id="pDaily" type="number" inputmode="decimal" min="' + (l.minDailyKobo / 100) + '" max="' + (l.maxDailyKobo / 100) + '" placeholder="e.g. 1000"></label>' +
+      '<label>Total down payment target per member (\u20a6)<input id="pTarget" type="number" inputmode="decimal" placeholder="e.g. 250000"></label>' +
+      '<label>First day<input id="pStart" type="date" min="' + esc(l.tomorrow) + '" max="' + esc(l.latestStart) + '" value="' + esc(l.tomorrow) + '"></label>' +
+      '<p class="muted" id="pPreview"></p><p class="err" id="pErr" hidden></p>' +
+      '<div class="row"><button class="btn" data-act="save-plan" type="button">Save plan</button><button class="btn ghost" data-act="close-form" type="button">Cancel</button></div></div>';
+  }
+  function planCard(d){
+    if(!d.group) return '<div class="card"><h2>Down payments</h2><p class="sub">Down payments are set by your group. <a href="join.html">Create or join a group</a> first.</p></div>';
+    var isC = d.group.isCreator;
+    if(!d.plan){
+      if(isC) return formOpen ? planForm(d) : '<div class="card"><h2>Down payments</h2><p class="sub">You created this group, so you set the down payment plan: how much is taken each day and the total target. Each member then accepts it for themselves.</p><button class="btn" data-act="open-form" type="button">Set the down payment plan</button></div>';
+      return '<div class="card"><h2>Down payments</h2><p class="sub">Your group creator has not set the down payments yet. You will see them here when they do.</p><button class="btn ghost small" data-act="refresh" type="button">Refresh</button></div>';
+    }
+    var p = d.plan, mine = d.mine;
+    var days = Math.ceil(p.targetKobo / p.dailyKobo);
+    var html = '<div class="card"><h2>Down payments</h2><p class="sub">Set by your group creator.</p><div class="tiles"><div class="tile"><small>Each day</small><b>' + N(p.dailyKobo) + '</b></div><div class="tile"><small>Target</small><b>' + N(p.targetKobo) + '</b></div><div class="tile"><small>About</small><b>' + days + ' days</b></div></div>';
+    if(!mine || mine.status === 'stopped'){
+      var why = d.member.approval !== 'approved' ? '<div class="warn">You can accept after our team approves your membership.</div>' : (!d.card || !d.card.reusable) ? '<div class="warn">' + esc(TEXT.no_reusable_card) + (d.card ? '' : ' <button class="link" data-act="refresh-card" type="button">Try to find my card again</button>') + '</div>' : '';
+      var cardTxt = d.card && d.card.reusable ? 'my card' + (d.card.bank ? ' (' + esc(d.card.bank) + ')' : '') + ' ending ' + esc(d.card.last4) : 'my card';
+      html += (mine && mine.status === 'stopped' ? '<p class="sub">You stopped your payments on this plan. You can start again below.</p>' : '<p class="sub">Daily payments only start if you accept. Read this carefully:</p>') + why +
+        '<label class="consent"><input type="checkbox" id="consent"><span>I authorise Autofixer to charge ' + cardTxt + ' through Paystack ' + N(p.dailyKobo) + ' each day, from ' + esc(D(p.firstChargeIfAcceptedToday)) + ', until I have paid ' + N(p.targetKobo) + ' in total (the last payment may be smaller). I am accepting this myself. I can stop at any time on this page.</span></label>' +
+        '<button class="btn" data-act="accept" type="button"' + (why ? ' disabled' : '') + '>Accept and start daily payments</button>';
+    } else if(mine.status === 'active'){
+      var pct = Math.min(100, Math.round(mine.paidKobo * 100 / p.targetKobo));
+      html += '<p><span class="pill green">Payments active</span></p><p><b>' + N(mine.paidKobo) + '</b> paid of ' + N(p.targetKobo) + '</p><div class="bar"><i style="width:' + pct + '%"></i></div><p class="muted">' + N(mine.remainingKobo) + ' to go' +
+        (mine.nextChargeDate ? ' \u00b7 next payment of ' + N(mine.nextChargeKobo) + ' on ' + esc(D(mine.nextChargeDate)) : '') + '</p>' +
+        (mine.consecutiveFailures ? '<div class="warn">Your last ' + mine.consecutiveFailures + ' payment(s) failed. After 3 in a row your payments pause. Please make sure your card has money.</div>' : '') +
+        '<button class="btn danger" data-act="stop" type="button" style="margin-top:14px;">Stop my automatic payments</button>';
+    } else if(mine.status === 'paused'){
+      html += '<div class="warn">Your payments are <b>paused</b> because 3 payments in a row failed. ' + N(mine.paidKobo) + ' paid so far.</div>' +
+        '<label class="consent"><input type="checkbox" id="consent"><span>I want to restart daily payments of ' + N(p.dailyKobo) + ' on my card until I have paid ' + N(p.targetKobo) + ' in total. I can stop at any time on this page.</span></label>' +
+        '<div class="row"><button class="btn" data-act="accept" type="button">Resume payments</button><button class="btn ghost" data-act="stop" type="button">Stop</button></div>';
+    } else if(mine.status === 'completed'){
+      html += '<p><span class="pill green">Complete</span></p><p><b>' + N(mine.paidKobo) + '</b> paid. You have reached your down payment target. No more payments will be taken.</p>';
+    }
+    if(isC) html += '<div class="row"><button class="btn ghost small" data-act="open-form" type="button">Replace plan</button><button class="btn ghost small" data-act="close-plan" type="button">Close plan</button></div>';
+    return html + '</div>' + (isC && formOpen ? planForm(d) : '');
+  }
+  function membersCard(d){
+    if(!d.groupMembers) return '';
+    var rows = d.groupMembers.map(function(m){ var l = DPLABEL[m.dp] || DPLABEL.not_accepted; return '<tr><td>' + esc(m.name) + '<br><span class="muted">' + esc(m.membershipId) + '</span></td><td class="r"><span class="pill ' + l[1] + '">' + l[0] + '</span></td></tr>'; }).join('');
+    return '<div class="card"><h2>Who has accepted the plan</h2><p class="sub">You cannot see anyone\'s card or how much they have paid.</p><table><tbody>' + rows + '</tbody></table></div>';
+  }
+  function historyCard(d){
+    if(!d.history.length) return '';
+    var rows = d.history.map(function(h){ var st = h.status === 'success' ? '<span class="pill green">Paid</span>' : h.status === 'pending' ? '<span class="pill amber">Processing</span>' : '<span class="pill red" title="' + esc(h.reason || '') + '">Failed</span>'; return '<tr><td>' + esc(D(h.date)) + '</td><td class="r">' + N(h.amountKobo) + '</td><td class="r">' + st + '</td></tr>'; }).join('');
+    return '<div class="card"><h2>Payment history</h2><table><thead><tr><th>Date</th><th class="r">Amount</th><th class="r">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
   var STAGES = ['received', 'valuation', 'approved', 'repair', 'done'];
   function repairItem(r){
@@ -144,9 +224,12 @@
   }
   function render(){
     $('loginCard').hidden = true; $('signOut').hidden = false; $('main').hidden = false;
-    $('main').innerHTML = profile(data) + repairsCard() + groupCard(data) + '<button class="btn ghost" data-act="refresh" type="button">Refresh</button>';
+    $('main').innerHTML = profile(data) + repairsCard() + groupProgress() + planCard(data) + membersCard(data) + historyCard(data) + '<button class="btn ghost" data-act="refresh" type="button">Refresh</button>';
+    preview();
     if(location.hash === '#repairs' && !render.scrolled && $('repairs') && $('repairs').scrollIntoView){ render.scrolled = true; $('repairs').scrollIntoView(); }
   }
+  function preview(){ var d = $('pDaily'), t = $('pTarget'), p = $('pPreview'); if(!d || !t || !p) return; var a = Number(d.value), b = Number(t.value); p.textContent = a > 0 && b >= a ? 'That is about ' + Math.ceil(b / a) + ' daily payments of ' + N(a * 100) + ', and ' + N(b * 100) + ' in total for each member.' : ''; }
+  $('main').addEventListener('input', preview);
 
   // ---------- actions ----------
   $('main').addEventListener('click', function(e){
@@ -163,7 +246,30 @@
         else if(r.status === 401){ leave(TEXT.session_expired); }
         else { b.disabled = false; errEl.textContent = r.body.error === 'not_ready' ? 'This repair cannot be finished right now.' : 'Something went wrong. Please try again.'; errEl.hidden = false; }
       }).catch(function(){ b.disabled = false; errEl.textContent = 'Connection problem. Please try again.'; errEl.hidden = false; });
+      return;
     }
+    if(act === 'open-form'){ formOpen = true; render(); return; }
+    if(act === 'close-form'){ formOpen = false; render(); return; }
+    if(act === 'save-plan'){
+      var daily = Number($('pDaily').value), target = Number($('pTarget').value);
+      if(!(daily > 0) || !(target >= daily)){ show('pErr', 'Enter the daily amount and a total target that is at least the daily amount.'); return; }
+      if(!window.confirm('Set ' + N(daily * 100) + ' a day, up to ' + N(target * 100) + ' for each member?' + (data.plan ? ' This stops the current plan and every member must accept again.' : ' Each member must still accept it themselves.'))) return;
+      b.disabled = true;
+      api('/dp/plan/set', { dailyNaira: daily, targetNaira: target, startDate: $('pStart').value }).then(function(res){ b.disabled = false; if(res.status === 201){ formOpen = false; load(); } else show('pErr', TEXT[res.body.error] || 'Could not save the plan.'); }).catch(function(){ b.disabled = false; show('pErr', 'Could not save. Please try again.'); });
+    }
+    if(act === 'accept'){
+      if(!$('consent').checked){ show('topErr', TEXT.consent_required); return; } b.disabled = true;
+      api('/dp/accept', { planId: data.plan.id, consent: true }).then(function(res){ b.disabled = false; if(res.status === 200) load(); else { say(res); if(res.body.error === 'plan_changed') load(); } }).catch(function(){ b.disabled = false; say({ body: {} }); });
+    }
+    if(act === 'stop'){
+      if(!window.confirm('Stop your automatic payments? No more money will be taken from your card for this plan. Money already paid is dealt with as your terms say.')) return;
+      api('/dp/stop').then(function(res){ if(res.status === 200) load(); else say(res); });
+    }
+    if(act === 'close-plan'){
+      if(!window.confirm('Close the plan for the whole group? Automatic payments stop for every member.')) return;
+      api('/dp/plan/close').then(function(res){ if(res.status === 200) load(); else say(res); });
+    }
+    if(act === 'refresh-card'){ api('/dp/refresh-card').then(function(res){ if(res.body.saved) load(); else show('topErr', 'We could not find a card on your payment. Please contact support@autofixer.fund.'); }); }
   });
 
   // ---------- start ----------
