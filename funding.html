@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Autofixer Admin: Funding</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#14181C; --soft:#1E252B; --paper:#F2EEE6; --dim:#B5B0A4; --amber:#F2A93B; --red:#E26B61; --green:#5EA671; --line:rgba(242,238,230,0.14);
@@ -18,7 +21,7 @@
   label{display:block; font-size:.82rem; color:var(--dim); margin-bottom:10px;} label input,label select{margin-top:5px;}
   .err{color:var(--red); font-size:.9rem; margin-top:10px;} .meta{color:var(--dim); font-size:.88rem;}
   .login{min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:24px;} .login-card{width:100%; max-width:380px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:30px 26px;}
-  .brand{font-family:'Archivo Black',sans-serif; font-size:1.3rem;} .brand span{color:var(--amber);}
+  .brand{font-family:'Archivo Black',sans-serif; font-size:1.3rem;} .brand span{color:#EE732F;} .brand{display:flex; align-items:center; gap:9px;} .bimg{width:30px; height:30px; border-radius:7px; flex:none;}
   .bar{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 22px; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(20,24,28,.95); z-index:5;}
   .wrap{max-width:900px; margin:0 auto; padding:22px 18px 80px;}
   .tabs{display:flex; flex-wrap:wrap; gap:2px 6px; border-bottom:1px solid var(--line); margin-bottom:20px;} .tab{background:none; border:none; color:var(--dim); font-weight:600; padding:12px 14px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap;} .tab.active{color:var(--paper); border-bottom-color:var(--amber);}
@@ -33,13 +36,14 @@
   .prow{display:grid; grid-template-columns:110px 1fr 110px; gap:6px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line);} .prow .w2{grid-column:span 1;} .prow select,.prow input{padding:8px 9px;}
   .stars{color:var(--amber); letter-spacing:2px;}
   @media (max-width:640px){.grid2{grid-template-columns:1fr;} .prow{grid-template-columns:1fr 1fr;}}
+  .wm{font-weight:inherit; white-space:nowrap;}
 </style>
 </head>
 <body>
-<div class="login" id="gate"><form class="login-card" id="gateForm"><div class="brand">Auto<span>fixer</span> Funding</div><p class="meta" style="margin:8px 0 18px;">Admin sign in</p><label>Password<input id="apw" type="password" autocomplete="current-password"></label><button class="btn" style="width:100%;" type="submit">Sign in</button><p class="err" id="gateErr" hidden></p></form></div>
+<div class="login" id="gate"><form class="login-card" id="gateForm"><div class="brand"><img class="bimg" src="logo-icon.png" alt="" width="30" height="30"><b class="wm">Auto<span>fixer</span> Funding</b></div><p class="meta" style="margin:8px 0 18px;">Admin sign in</p><label>Password<input id="apw" type="password" autocomplete="current-password"></label><button class="btn" style="width:100%;" type="submit">Sign in</button><p class="err" id="gateErr" hidden></p></form></div>
 
 <div id="app" hidden>
-  <div class="bar"><div class="brand">Auto<span>fixer</span> Funding</div><div><a class="btn ghost sm" href="staff.html">Back to staff page</a> <button class="btn ghost sm" id="signOut" type="button">Sign out</button></div></div>
+  <div class="bar"><div class="brand"><img class="bimg" src="logo-icon.png" alt="" width="30" height="30"><b class="wm">Auto<span>fixer</span> Funding</b></div><div><a class="btn ghost sm" href="staff.html">Back to staff page</a> <button class="btn ghost sm" id="signOut" type="button">Sign out</button></div></div>
   <div class="wrap">
     <p class="err" id="topErr" hidden></p>
     <div class="tabs" id="tabs">
