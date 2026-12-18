@@ -8,7 +8,10 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Autofixer">
+<meta name="theme-color" content="#0F1B3D">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#0F2E22; --card:#163D2E; --ink:#EAF6F0; --dim:#9FC9B8; --line:rgba(234,246,240,0.16); --accent:#5EEAA6; --warn:#F2A93B; --err:#FF8F85; --code:#0B1F17;
@@ -83,10 +86,10 @@
   var TEXT = {
     invalid_login:'Wrong Membership ID or password. If you forgot your password, set a new one from the link below.', session_expired:'Your sign-in has ended. Please sign in again.',
     not_found:'We could not find that Membership ID with that phone number.', no_group:'Join or create a group first.', not_creator:'Only the person who created the group can set the plan.',
-    invalid_amount:'Please check the amounts. The daily amount must be between the limits shown, and the target must be at least the daily amount.', invalid_start:'Pick a start date from tomorrow, up to 30 days ahead.',
+    invalid_declared_amount:'Please enter a valid amount in naira, for example 150000.', deductions_suspended:'This is not available right now.', invalid_amount:'Please check the amounts. The daily amount must be between the limits shown, and the target must be at least the daily amount.', invalid_start:'Pick a start date from tomorrow, up to 30 days ahead.',
     consent_required:'Please tick the box to give your permission.', plan_changed:'The plan was changed by your group creator. The page has been updated, please read it again.',
     not_approved:'Your membership has not been approved yet, so you cannot start payments. We will approve you after our checks.', no_reusable_card:'The card you paid with cannot be charged automatically, so we cannot start daily payments on it. Please contact support@autofixer.fund.',
-    group_not_active:'Your group needs at least 1 member before daily payments can start.',
+    group_not_active:'Your group is not active yet.',
     already_completed:'You have already paid your target in full.', nothing_to_stop:'There is nothing to stop.', no_plan:'There is no active plan.', not_configured:'This page could not find the backend address. Check config.js.'
   };
   function api(path, body){
@@ -139,7 +142,7 @@
     return '<div class="card"><h1>' + esc(d.member.fullName) + '</h1><div class="idbox"><small>Membership ID</small><b>' + esc(d.member.membershipId) + '</b></div>' + apPill +
       (d.group ? '<span class="pill">Group ' + esc(d.group.groupCode) + '</span>' + (d.group.isCreator ? '<span class="pill green">Group creator</span>' : '') : '<span class="pill amber">No group yet</span>') +
       (summary && summary.benefitsActive ? '<span class="pill green">Benefits active</span>' : '') +
-      (d.card ? '<span class="pill">' + (d.card.reusable ? 'Card ending ' + esc(d.card.last4) : 'Card cannot be charged automatically') + '</span>' : '<span class="pill amber">No saved card</span>') + '</div>';
+      (d.suspended ? '' : d.card ? '<span class="pill">' + (d.card.reusable ? 'Card ending ' + esc(d.card.last4) : 'Card cannot be charged automatically') + '</span>' : (d.suspended ? '' : '<span class="pill amber">No saved card</span>')) + '</div>';
   }
   function groupProgress(){
     if(!summary) return '';
@@ -162,7 +165,19 @@
       '<p class="muted" id="pPreview"></p><p class="err" id="pErr" hidden></p>' +
       '<div class="row"><button class="btn" data-act="save-plan" type="button">Save plan</button><button class="btn ghost" data-act="close-form" type="button">Cancel</button></div></div>';
   }
+  var justSaved = false;
+  function declaredCard(d){
+    var cur = d.declared, saved = justSaved;
+    return '<div class=\"card\"><h2>Down payment you already have</h2>' +
+      '<p class=\"sub\">Enter the amount you already have for your down payment. You can change it whenever it grows.</p>' +
+      (cur ? '<div class=\"idbox\"><small>Your amount' + (cur.updatedAt ? ' (updated ' + esc(D(cur.updatedAt)) + ')' : '') + '</small><b>' + N(cur.amountKobo) + '</b></div>' : '<p class=\"sub\"><span class=\"pill amber\">Not entered yet</span></p>') +
+      (saved ? '<p><span class=\"pill green\">Saved</span></p>' : '') +
+      '<label>Amount in naira (\u20a6)<input id=\"dAmt\" type=\"number\" inputmode=\"decimal\" min=\"0\" placeholder=\"e.g. 150000\" value=\"' + (cur && cur.amountKobo ? esc(cur.amountKobo / 100) : '') + '\"></label>' +
+      '<p class=\"sub\" style=\"margin-top:8px;\">Please enter the amount honestly. It may be checked later. Enter 0 if you have none yet.</p>' +
+      '<button class=\"btn\" data-act=\"save-declared\" type=\"button\">Save amount</button></div>';
+  }
   function planCard(d){
+    if(d.suspended) return declaredCard(d);
     if(!d.group) return '<div class="card"><h2>Down payments</h2><p class="sub">Down payments are set by your group. <a href="join.html">Create or join a group</a> first.</p></div>';
     var isC = d.group.isCreator;
     if(!d.plan){
@@ -195,12 +210,12 @@
     return html + '</div>' + (isC && formOpen ? planForm(d) : '');
   }
   function membersCard(d){
-    if(!d.groupMembers) return '';
+    if(d.suspended || !d.groupMembers) return '';
     var rows = d.groupMembers.map(function(m){ var l = DPLABEL[m.dp] || DPLABEL.not_accepted; return '<tr><td>' + esc(m.name) + '<br><span class="muted">' + esc(m.membershipId) + '</span></td><td class="r"><span class="pill ' + l[1] + '">' + l[0] + '</span></td></tr>'; }).join('');
     return '<div class="card"><h2>Who has accepted the plan</h2><p class="sub">You cannot see anyone\'s card or how much they have paid.</p><table><tbody>' + rows + '</tbody></table></div>';
   }
   function historyCard(d){
-    if(!d.history.length) return '';
+    if(d.suspended || !d.history.length) return '';
     var rows = d.history.map(function(h){ var st = h.status === 'success' ? '<span class="pill green">Paid</span>' : h.status === 'pending' ? '<span class="pill amber">Processing</span>' : '<span class="pill red" title="' + esc(h.reason || '') + '">Failed</span>'; return '<tr><td>' + esc(D(h.date)) + '</td><td class="r">' + N(h.amountKobo) + '</td><td class="r">' + st + '</td></tr>'; }).join('');
     return '<div class="card"><h2>Payment history</h2><table><thead><tr><th>Date</th><th class="r">Amount</th><th class="r">Status</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
@@ -233,7 +248,7 @@
 
   // ---------- actions ----------
   $('main').addEventListener('click', function(e){
-    var b = e.target.closest('[data-act]'); if(!b) return; var act = b.dataset.act; show('topErr', '');
+    var b = e.target.closest('[data-act]'); if(!b) return; var act = b.dataset.act; show('topErr', ''); justSaved = false;
     if(act === 'refresh'){ load(); return; }
     if(act === 'rate'){ var ref = b.dataset.ref, nn = Number(b.dataset.n); rate[ref] = nn; [].forEach.call(b.parentNode.children, function(x){ x.classList.toggle('on', Number(x.dataset.n) <= nn); }); var fb = b.closest('.finishbox').querySelector('[data-act="finish"]'); if(fb) fb.disabled = false; return; }
     if(act === 'finish'){
@@ -246,6 +261,11 @@
         else if(r.status === 401){ leave(TEXT.session_expired); }
         else { b.disabled = false; errEl.textContent = r.body.error === 'not_ready' ? 'This repair cannot be finished right now.' : 'Something went wrong. Please try again.'; errEl.hidden = false; }
       }).catch(function(){ b.disabled = false; errEl.textContent = 'Connection problem. Please try again.'; errEl.hidden = false; });
+      return;
+    }
+    if(act === 'save-declared'){
+      var v = $('dAmt').value; b.disabled = true;
+      api('/dp/declare', { amountNaira: v }).then(function(res){ b.disabled = false; if(res.status === 200){ justSaved = true; load(); } else say(res); }).catch(function(){ b.disabled = false; say({ body: {} }); });
       return;
     }
     if(act === 'open-form'){ formOpen = true; render(); return; }
